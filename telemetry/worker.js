@@ -107,8 +107,11 @@ async function ping(request, env) {
   if (text.length > 512) return new Response('trop long', { status: 400 });
   let m;
   try { m = JSON.parse(text); } catch { return new Response('json invalide', { status: 400 }); }
-  const id = String(m.id || ''), v = String(m.v || ''), event = String(m.event || ''), detail = String(m.detail || '');
+  const id = String(m.id || ''), event = String(m.event || ''), detail = String(m.detail || '');
+  let v = String(m.v || '');
   if (!/^[0-9a-f]{32}$/.test(id) || !/^[0-9.]{1,12}$/.test(v) || !EVENTS.includes(event)) return new Response('invalide', { status: 400 });
+  // Appli Android : sa version est rangée à part (« android-0.1.1 »), sans se mélanger aux versions PC et Mac.
+  if (m.os === 'android') v = 'android-' + v;
   const day = new Date().toISOString().slice(0, 10);
   const addDetail = (kind, value) => env.DB.prepare(
     `INSERT INTO details (day, id, kind, detail, v, n) VALUES (?1, ?2, ?3, ?4, ?5, 1)
@@ -217,6 +220,7 @@ async function stats(url, env) {
   const q = (sql, ...args) => env.DB.prepare(sql).bind(...args).all().then(r => r.results);
   const since = d => new Date(Date.now() - d * 86400000).toISOString().slice(0, 10);
   const [total] = await q(`SELECT COUNT(DISTINCT id) AS n FROM pings`);
+  const [android] = await q(`SELECT COUNT(DISTINCT id) AS n FROM pings WHERE v LIKE 'android-%'`);
   const [week] = await q(`SELECT COUNT(DISTINCT id) AS n FROM pings WHERE day >= ?1`, since(6));
   const [month] = await q(`SELECT COUNT(DISTINCT id) AS n FROM pings WHERE day >= ?1`, since(29));
   const days = await q(
@@ -262,6 +266,7 @@ async function stats(url, env) {
   <div class="card"><b>${week.n}</b>utilisateurs sur 7 jours</div>
   <div class="card"><b>${month.n}</b>utilisateurs sur 30 jours</div>
   <div class="card"><b>${total.n}</b>installations depuis le début</div>
+  <div class="card"><b>${android.n}</b>installations Android (depuis le début)</div>
   <div class="card"><b>${spins.n}</b>tours de roulette sur 7 jours</div>
   <div class="card"><b>${spins.users}</b>hôtes qui ont lancé la roulette (7 jours)</div>
 </div>

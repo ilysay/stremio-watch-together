@@ -106,8 +106,8 @@ public class Room {
                 c.setConnectTimeout(10000);
                 c.setReadTimeout(40000);
                 int status = c.getResponseCode();
-                if (status == 409) { status(T.t("L'hôte n'a pas la même version de StremioWT : il faut la 4.1 ou plus récente des deux côtés.", "The host has a different StremioWT version: both sides need 4.1 or newer."), false, true); running = false; return; }
-                if (status == 403) { status(T.t("Ce salon est plein (20 personnes maximum).", "This room is full (20 people max)."), false, true); running = false; return; }
+                if (status == 409) { Telemetry.error("version"); status(T.t("L'hôte n'a pas la même version de StremioWT : il faut la 4.1 ou plus récente des deux côtés.", "The host has a different StremioWT version: both sides need 4.1 or newer."), false, true); running = false; return; }
+                if (status == 403) { Telemetry.error("room-full"); status(T.t("Ce salon est plein (20 personnes maximum).", "This room is full (20 people max)."), false, true); running = false; return; }
                 if (status != 200) throw new Exception("HTTP " + status);
                 JSONArray list = new JSONArray(read(c.getInputStream()));
                 failures = 0;
@@ -121,7 +121,8 @@ public class Room {
                 if (!running) break;
                 SyncService.log("poll : " + e);
                 if (connected) { connected = false; status(T.t("Connexion perdue, nouvel essai…", "Connection lost, retrying…"), false, false); }
-                if (++failures == 6) status(T.t("Impossible de joindre le salon (l'hôte est-il lancé ?), nouvel essai…", "Can't reach the room (is the host running?), retrying…"), false, false);
+                if (++failures == 6) Telemetry.error("room-unreachable");
+                if (failures == 6) status(T.t("Impossible de joindre le salon (l'hôte est-il lancé ?), nouvel essai…", "Can't reach the room (is the host running?), retrying…"), false, false);
                 try { Thread.sleep(1500); } catch (InterruptedException ignored) { }
             }
         }

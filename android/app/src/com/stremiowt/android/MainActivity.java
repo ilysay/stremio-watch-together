@@ -44,6 +44,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Telemetry.init(this);
+        if (saved == null) Telemetry.send("launch", 0, null);
         getWindow().setStatusBarColor(BG);
         root = column();
         root.setBackgroundColor(BG);
@@ -73,6 +75,16 @@ public class MainActivity extends Activity {
                 "Rooms are created on a PC or Mac with StremioWT: ask the person who created it for the code."), 13, MUTED, false), wrap(dp(10)));
         root.addView(joinBox, wrap(dp(12)));
         joinBox.addView(link(T.t("Un problème ? Copier le journal pour un rapport", "Problem? Copy the log for a report"), v -> copyJournal()), wrap(dp(10)));
+        // Statistiques anonymes, désactivables (comme sur PC).
+        android.widget.CheckBox stats = new android.widget.CheckBox(this);
+        stats.setText(T.t("Envoyer des statistiques anonymes (lancements, salons rejoints, durée des séances). Jamais ton pseudo, le code ni ce que tu regardes.",
+                "Send anonymous stats (launches, rooms joined, session length). Never your name, the code or what you watch."));
+        stats.setTextColor(MUTED);
+        stats.setTextSize(12);
+        stats.setButtonTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+        stats.setChecked(Telemetry.enabled());
+        stats.setOnCheckedChangeListener((b, on) -> Telemetry.setEnabled(on));
+        joinBox.addView(stats, wrap(dp(6)));
 
         // Salon : état, membres, ce que joue Stremio, fil et chat.
         roomBox = column();

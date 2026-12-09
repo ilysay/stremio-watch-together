@@ -58,6 +58,10 @@ Android 13+ may also ask to allow notifications: say yes, so the "Room sync is o
 
 Keep StremioWT running during the movie: the notification "Room sync is on" shows it's active. Tap **Leave** in that notification to stop.
 
+## Privacy
+
+The app sends **anonymous stats** to know if it works: a random ID created at install, launches, rooms joined, session length, errors, app version and language. **Never** your name, the room code or what you watch. You can turn them off with the checkbox on the join screen.
+
 ## Differences from the PC app
 
 | Feature | PC / Mac | Android (beta) |

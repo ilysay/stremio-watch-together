@@ -29,7 +29,7 @@ Une petite appli, un code d'invitation, sans compte, sans serveur.
 | 🪟 **Windows** | **[Télécharger StremioWT.exe](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT.exe)** puis double-cliquez dessus. Il faut l'[application Stremio pour Windows](https://www.stremio.com/downloads). |
 | 🐧 **Linux** | **[Télécharger StremioWT-linux-x64](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-linux-x64)**, puis suivez le **[guide Linux](linux/README.md)** (un script d'installation, page en anglais). |
 | 🍎 **Mac** | **[Télécharger StremioWT-mac.zip](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-mac.zip)** (Apple Silicon et Intel), puis suivez le **[guide Mac](mac/README.md)** (page en anglais). Il faut Chrome, Edge ou Brave. |
-| 📱 **Android** (bêta, pour rejoindre) | **[Télécharger StremioWT-android.apk](https://github.com/ilysay/stremio-watch-together/releases/tag/android-v0.1.0-beta)**, puis suivez le **[guide Android](android/README.md)** (page en anglais). Il faut l'appli Stremio officielle ; quelqu'un sur PC ou Mac crée le salon. |
+| 📱 **Android** (bêta, pour rejoindre) | **[Télécharger StremioWT-android.apk](https://github.com/ilysay/stremio-watch-together/releases/tag/android-v0.1.1-beta)**, puis suivez le **[guide Android](android/README.md)** (page en anglais). Il faut l'appli Stremio officielle ; quelqu'un sur PC ou Mac crée le salon. |
 
 ## En vidéo
 

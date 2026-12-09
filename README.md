@@ -29,7 +29,7 @@ One tiny app, one invite code, no account, no server.
 | 🪟 **Windows** | **[Download StremioWT.exe](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT.exe)** and double-click it. Needs the [Stremio app for Windows](https://www.stremio.com/downloads). |
 | 🐧 **Linux** | **[Download StremioWT-linux-x64](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-linux-x64)**, then follow the **[Linux guide](linux/README.md)** (one install script). |
 | 🍎 **Mac** | **[Download StremioWT-mac.zip](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-mac.zip)** (Apple Silicon and Intel), then follow the **[Mac guide](mac/README.md)**. Needs Chrome, Edge or Brave. |
-| 📱 **Android** (beta, join only) | **[Download StremioWT-android.apk](https://github.com/ilysay/stremio-watch-together/releases/tag/android-v0.1.0-beta)**, then follow the **[Android guide](android/README.md)**. Needs the official Stremio app; someone on PC or Mac creates the room. |
+| 📱 **Android** (beta, join only) | **[Download StremioWT-android.apk](https://github.com/ilysay/stremio-watch-together/releases/tag/android-v0.1.1-beta)**, then follow the **[Android guide](android/README.md)**. Needs the official Stremio app; someone on PC or Mac creates the room. |
 
 ## See it in action
 

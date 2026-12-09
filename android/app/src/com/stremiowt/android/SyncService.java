@@ -63,6 +63,7 @@ public class SyncService extends Service implements Room.Events {
     String name = "Android";
     String status = "";
     boolean connected, failed;
+    long connectedSince;          // début de la séance (pour sa durée, statistiques anonymes)
     List<String> members = new ArrayList<>();
 
     MediaController stremio;
@@ -91,6 +92,7 @@ public class SyncService extends Service implements Room.Events {
     @Override
     public void onCreate() {
         super.onCreate();
+        Telemetry.init(this);
         current = this;
         startForeground(1, notification(T.t("Connexion au salon…", "Joining the room…")));
         MediaSessionManager m = (MediaSessionManager) getSystemService(MEDIA_SESSION_SERVICE);
@@ -140,6 +142,7 @@ public class SyncService extends Service implements Room.Events {
 
     @Override
     public void onDestroy() {
+        if (connectedSince > 0) Telemetry.sessionEnded(SystemClock.elapsedRealtime() - connectedSince);
         if (room != null) room.leave();
         if (stremio != null) stremio.unregisterCallback(callback);
         main.removeCallbacksAndMessages(null);
@@ -302,6 +305,8 @@ public class SyncService extends Service implements Room.Events {
     @Override
     public void onStatus(String text, boolean isConnected, boolean fatal) {
         boolean first = isConnected && !connected;
+        // Première connexion à ce salon : un « join » (comme un invité PC), et le début de la séance.
+        if (first && connectedSince == 0) { connectedSince = SystemClock.elapsedRealtime(); Telemetry.send("join", 0, null); }
         status = text;
         connected = isConnected;
         failed = fatal;

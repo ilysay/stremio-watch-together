@@ -1,10 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- StremioWT pour Android : rejoint un salon (créé sur PC ou Mac) et synchronise l'appli Stremio du téléphone
      par sa session média. Invité seulement. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.stremiowt.android"
-    android:versionCode="1"
-    android:versionName="0.1.0">
+    android:versionCode="2"
+    android:versionName="0.1.1">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
