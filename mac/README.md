@@ -9,14 +9,13 @@ Same rooms, same invite codes as Windows and Linux.
 
 [![Download](https://img.shields.io/github/v/release/ilysay/stremio-watch-together?label=download&style=for-the-badge&color=2f80ff)](https://github.com/ilysay/stremio-watch-together/releases/latest)
 
-![Test version](https://img.shields.io/badge/status-test%20version-e5484d?style=flat-square)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-0c2048?style=flat-square&logo=apple&logoColor=white)
 ![Apple Silicon and Intel](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-0c2048?style=flat-square)
 
 </div>
 
-> [!WARNING]
-> **This is a test version, and it's not stable yet.** In our tests it starts, hosts rooms and stays in sync with Windows, but it hasn't been used on real Macs by real people yet. Expect bugs: it may freeze, lose sync or refuse to start. If something goes wrong, click **🐞 Report a bug** in the app, or [open an issue](https://github.com/ilysay/stremio-watch-together/issues) with your Mac model and macOS version. Every report helps!
+> [!NOTE]
+> **Works on Apple Silicon and Intel Macs**, and stays in sync with friends on Windows and Linux. If something goes wrong, click **🐞 Report a bug** in the app, or [open an issue](https://github.com/ilysay/stremio-watch-together/issues) with your Mac model and macOS version. Every report helps!
 
 ## Download
 
@@ -52,14 +51,14 @@ The Stremio app for Mac can't be driven by another app, so StremioWT opens **Str
 
 Keep the app open during the movie (you can minimize it). Mac, Windows and Linux friends can all be in the same room.
 
-## Not in the test version yet
+## Differences from Windows
 
-| Feature | Windows | Mac (test) |
+| Feature | Windows | Mac |
 |---|:---:|:---:|
 | Rooms, sync, chat | ✅ | ✅ |
-| Opening the room by clicking the invite link | ✅ | copy or type the code instead |
+| Opening the room by clicking the invite link | ✅ | copy the code instead |
 | One-click updates | ✅ | opens the download page |
-| Animated GIFs in the chat | ✅ | ✅ |
+| Animated GIFs in the chat | ✅ | first frame only |
 | My diary + Letterboxd export | ✅ | should work, not tested yet |
 | Safari or Firefox | n/a | not yet (Chrome, Edge or Brave) |
 

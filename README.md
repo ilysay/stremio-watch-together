@@ -10,8 +10,8 @@ One tiny app, one invite code, no account, no server.
 [![Download](https://img.shields.io/github/v/release/ilysay/stremio-watch-together?label=download&style=for-the-badge&color=2f80ff)](https://github.com/ilysay/stremio-watch-together/releases/latest)
 
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0c2048?style=flat-square)
-[![Linux beta](https://img.shields.io/badge/Linux-beta-f5a623?style=flat-square&logo=linux&logoColor=white)](linux/README.md)
-[![Mac test version](https://img.shields.io/badge/Mac-test%20version-e5484d?style=flat-square&logo=apple&logoColor=white)](mac/README.md)
+[![Linux](https://img.shields.io/badge/Linux-x64-0c2048?style=flat-square&logo=linux&logoColor=white)](linux/README.md)
+[![Mac](https://img.shields.io/badge/Mac-Apple%20Silicon%20%7C%20Intel-0c2048?style=flat-square&logo=apple&logoColor=white)](mac/README.md)
 ![Size](https://img.shields.io/badge/size-~1%20MB-0c2048?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-15-0c2048?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0c2048?style=flat-square)](LICENSE)
@@ -27,8 +27,9 @@ One tiny app, one invite code, no account, no server.
 | | |
 |---|---|
 | 🪟 **Windows** | **[Download StremioWT.exe](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT.exe)** and double-click it. Needs the [Stremio app for Windows](https://www.stremio.com/downloads). |
-| 🐧 **Linux** (beta) | **[Download StremioWT-linux-x64](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-linux-x64)**, then follow the **[Linux guide](linux/README.md)** (one install script). |
-| 🍎 **Mac** (test version, may be buggy) | **[Download StremioWT-mac.zip](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-mac.zip)** (Apple Silicon and Intel), then follow the **[Mac guide](mac/README.md)**. Needs Chrome, Edge or Brave. |
+| 🐧 **Linux** | **[Download StremioWT-linux-x64](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-linux-x64)**, then follow the **[Linux guide](linux/README.md)** (one install script). |
+| 🍎 **Mac** | **[Download StremioWT-mac.zip](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-mac.zip)** (Apple Silicon and Intel), then follow the **[Mac guide](mac/README.md)**. Needs Chrome, Edge or Brave. |
+| 📱 **Android** (beta, join only) | **[Download StremioWT-android.apk](https://github.com/ilysay/stremio-watch-together/releases/tag/android-v0.1.0-beta)**, then follow the **[Android guide](android/README.md)**. Needs the official Stremio app; someone on PC or Mac creates the room. |
 
 ## See it in action
 
@@ -73,9 +74,9 @@ Stremio has no watch party. Screen sharing on Discord kills the quality and the 
 ## Quick start
 
 > [!TIP]
-> **🐧 On Linux?** Follow the **[Linux guide](linux/README.md)** instead. Linux and Windows friends can share the same room. It's a beta, so **feedback is very welcome**: [open an issue](https://github.com/ilysay/stremio-watch-together/issues) and tell us how it went.
+> **🐧 On Linux?** Follow the **[Linux guide](linux/README.md)** instead. Linux, Mac and Windows friends can share the same room. Something not working on your distro? [Open an issue](https://github.com/ilysay/stremio-watch-together/issues) and tell us how it went.
 >
-> **🍎 On a Mac?** There's a **test version**: see the **[Mac guide](mac/README.md)**. It's not stable yet and may have bugs, so bug reports are gold.
+> **🍎 On a Mac?** Follow the **[Mac guide](mac/README.md)**. Something not working? Bug reports are always welcome.
 
 **You need (Windows):** Windows 10 or 11 and the official [Stremio desktop app](https://www.stremio.com/downloads): Stremio 5 (the current version) or Stremio 4.
 
@@ -166,7 +167,7 @@ The room pauses while they load and resumes together, however long it takes. The
 <details>
 <summary><b>Does it work on Linux, Mac or phone?</b></summary>
 
-**Linux: yes, in beta!** See the [Linux page](linux/README.md). **Mac: a test version is out**, not stable yet: see the [Mac page](mac/README.md). Windows, Linux and Mac friends can be in the same room. Phones: not for now. Friends on Stremio 4 and Stremio 5 can share the same room.
+**Linux and Mac: yes!** See the [Linux page](linux/README.md) and the [Mac page](mac/README.md). Windows, Linux and Mac friends can be in the same room. Android: **beta**, to join a room from your phone, see the [Android page](android/README.md). iPhone: not possible (iOS doesn't let an app control another one). Friends on Stremio 4 and Stremio 5 can share the same room.
 </details>
 
 <details>

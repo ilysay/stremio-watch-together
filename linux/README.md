@@ -9,7 +9,6 @@ Same rooms, same invite codes: Linux and Windows friends watch together.
 
 [![Download](https://img.shields.io/github/v/release/ilysay/stremio-watch-together?label=download&style=for-the-badge&color=2f80ff)](https://github.com/ilysay/stremio-watch-together/releases/latest)
 
-![Beta](https://img.shields.io/badge/status-beta-f5a623?style=flat-square)
 ![Linux x64](https://img.shields.io/badge/Linux-x64-0c2048?style=flat-square&logo=linux&logoColor=white)
 ![Works with Windows](https://img.shields.io/badge/rooms-Windows%20%E2%86%94%20Linux-0c2048?style=flat-square)
 
@@ -18,7 +17,7 @@ Same rooms, same invite codes: Linux and Windows friends watch together.
 </div>
 
 > [!NOTE]
-> **This is a beta, and your feedback is very welcome!** Rooms, chat and sync are tested between Linux and Windows, but Linux setups are all different. Whether it worked perfectly or not at all, tell us your distro and desktop: click **🐞 Report a bug** in the app, or [open an issue](https://github.com/ilysay/stremio-watch-together/issues).
+> **Linux setups are all different, so your feedback is very welcome.** Rooms, chat and sync work between Linux, Mac and Windows. Whether it worked perfectly or not at all, tell us your distro and desktop: click **🐞 Report a bug** in the app, or [open an issue](https://github.com/ilysay/stremio-watch-together/issues).
 
 ## What you get
 
@@ -88,9 +87,9 @@ dotnet publish linux/StremioWT.Linux.csproj -c Release -r linux-x64 --self-conta
 ./out/StremioWT
 ```
 
-## Not in the beta yet
+## Differences from Windows
 
-| Feature | Windows | Linux beta |
+| Feature | Windows | Linux |
 |---|:---:|:---:|
 | Rooms, sync, invites, chat | ✅ | ✅ |
 | Animated GIFs in the chat | ✅ | first frame only |

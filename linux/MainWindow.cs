@@ -125,7 +125,7 @@ namespace StremioWT
             try { logo.Source = new Bitmap(Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png")); } catch { }
             var titles = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 2 };
             titles.Children.Add(new TextBlock { Text = "Watch Together", FontSize = 24, FontWeight = FontWeight.SemiBold, Foreground = Palette.Brush(Palette.Text) });
-            titles.Children.Add(Muted(L.F("Regarder Stremio ensemble, synchronisés · v{0}", Program.DisplayVersion) + (Program.IsMac ? " · Mac beta" : " · Linux beta")));
+            titles.Children.Add(Muted(L.F("Regarder Stremio ensemble, synchronisés · v{0}", Program.DisplayVersion) + (Program.IsMac ? " · Mac" : " · Linux")));
             var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Margin = new Thickness(0, 0, 0, 6) };
             row.Children.Add(logo); row.Children.Add(titles);
             return row;
@@ -268,7 +268,7 @@ namespace StremioWT
             if (s.IsHost) s.SetAdmin(true);
             adminBox.IsChecked = s.IsHost || s.AdminOn;
             adminBox.IsEnabled = false;
-            if (s.IsHost) adminHint.Text = L.T("Toujours activé sur Linux (bêta) : toi seul peux mettre pause, avancer ou changer d'épisode. Les autres suivent.");
+            if (s.IsHost) adminHint.Text = L.T("Toujours activé sur Linux et Mac : toi seul peux mettre pause, avancer ou changer d'épisode. Les autres suivent.");
 
             chatScroll.Content = chatFeed;
             chatInput.KeyDown += (o, e) => { if (e.Key == Avalonia.Input.Key.Enter) SendChat(); };

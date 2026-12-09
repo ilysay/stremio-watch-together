@@ -79,7 +79,7 @@ const PAGE = `<!doctype html>
       <li>Put both files in the same folder, open a terminal there and run <code>bash install.sh</code>.</li>
       <li>Open <b>Stremio Watch Together</b> from your applications menu: <b>it joins the room by itself</b>.</li>
     </ol>
-    <p class="note">Linux is in beta. <a href="https://github.com/ilysay/stremio-watch-together/blob/main/linux/README.md" style="color:var(--accent2)">Linux guide</a></p>
+    <p class="note"><a href="https://github.com/ilysay/stremio-watch-together/blob/main/linux/README.md" style="color:var(--accent2)">Linux guide</a></p>
     <p class="done">✓ Invite copied: just open the app once it's installed.</p>
   </section>
 
@@ -90,7 +90,7 @@ const PAGE = `<!doctype html>
       <li>Open it. If macOS blocks it: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</li>
       <li><b>It joins the room by itself</b>: the invite is already copied.</li>
     </ol>
-    <p class="note">The Mac version is a <b>test version</b>: it may have bugs. Needs macOS 13+ and Chrome, Edge or Brave. <a href="https://github.com/ilysay/stremio-watch-together/blob/main/mac/README.md" style="color:var(--accent2)">Mac guide</a></p>
+    <p class="note">Needs macOS 13+ and Chrome, Edge or Brave. <a href="https://github.com/ilysay/stremio-watch-together/blob/main/mac/README.md" style="color:var(--accent2)">Mac guide</a></p>
     <p class="done">✓ Invite copied: just open the app once it's installed.</p>
   </section>
 

@@ -10,8 +10,8 @@ Une petite appli, un code d'invitation, sans compte, sans serveur.
 [![Télécharger](https://img.shields.io/github/v/release/ilysay/stremio-watch-together?label=t%C3%A9l%C3%A9charger&style=for-the-badge&color=2f80ff)](https://github.com/ilysay/stremio-watch-together/releases/latest)
 
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0c2048?style=flat-square)
-[![Linux bêta](https://img.shields.io/badge/Linux-b%C3%AAta-f5a623?style=flat-square&logo=linux&logoColor=white)](linux/README.md)
-[![Mac version test](https://img.shields.io/badge/Mac-version%20test-e5484d?style=flat-square&logo=apple&logoColor=white)](mac/README.md)
+[![Linux](https://img.shields.io/badge/Linux-x64-0c2048?style=flat-square&logo=linux&logoColor=white)](linux/README.md)
+[![Mac](https://img.shields.io/badge/Mac-Apple%20Silicon%20%7C%20Intel-0c2048?style=flat-square&logo=apple&logoColor=white)](mac/README.md)
 ![Taille](https://img.shields.io/badge/taille-~1%20Mo-0c2048?style=flat-square)
 ![Langues](https://img.shields.io/badge/langues-15-0c2048?style=flat-square)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-0c2048?style=flat-square)](LICENSE)
@@ -27,8 +27,9 @@ Une petite appli, un code d'invitation, sans compte, sans serveur.
 | | |
 |---|---|
 | 🪟 **Windows** | **[Télécharger StremioWT.exe](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT.exe)** puis double-cliquez dessus. Il faut l'[application Stremio pour Windows](https://www.stremio.com/downloads). |
-| 🐧 **Linux** (bêta) | **[Télécharger StremioWT-linux-x64](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-linux-x64)**, puis suivez le **[guide Linux](linux/README.md)** (un script d'installation, page en anglais). |
-| 🍎 **Mac** (version test, peut buguer) | **[Télécharger StremioWT-mac.zip](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-mac.zip)** (Apple Silicon et Intel), puis suivez le **[guide Mac](mac/README.md)** (page en anglais). Il faut Chrome, Edge ou Brave. |
+| 🐧 **Linux** | **[Télécharger StremioWT-linux-x64](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-linux-x64)**, puis suivez le **[guide Linux](linux/README.md)** (un script d'installation, page en anglais). |
+| 🍎 **Mac** | **[Télécharger StremioWT-mac.zip](https://github.com/ilysay/stremio-watch-together/releases/latest/download/StremioWT-mac.zip)** (Apple Silicon et Intel), puis suivez le **[guide Mac](mac/README.md)** (page en anglais). Il faut Chrome, Edge ou Brave. |
+| 📱 **Android** (bêta, pour rejoindre) | **[Télécharger StremioWT-android.apk](https://github.com/ilysay/stremio-watch-together/releases/tag/android-v0.1.0-beta)**, puis suivez le **[guide Android](android/README.md)** (page en anglais). Il faut l'appli Stremio officielle ; quelqu'un sur PC ou Mac crée le salon. |
 
 ## En vidéo
 
@@ -73,9 +74,9 @@ Stremio n'a pas de soirée film à plusieurs, et partager son écran sur Discord
 ## Démarrage rapide
 
 > [!TIP]
-> **🐧 Sous Linux ?** Suivez plutôt le **[guide Linux](linux/README.md)** (page en anglais). Amis sous Linux et sous Windows peuvent partager le même salon. C'est une bêta, donc **vos retours sont les bienvenus** : [ouvrez une issue](https://github.com/ilysay/stremio-watch-together/issues) pour nous dire comment ça s'est passé.
+> **🐧 Sous Linux ?** Suivez plutôt le **[guide Linux](linux/README.md)** (page en anglais). Amis sous Linux, Mac et Windows peuvent partager le même salon. Un souci avec votre distribution ? [Ouvrez une issue](https://github.com/ilysay/stremio-watch-together/issues) pour nous dire comment ça s'est passé.
 >
-> **🍎 Sur Mac ?** Une **version test** existe : voir le **[guide Mac](mac/README.md)** (page en anglais). Elle n'est pas encore stable et peut avoir des bugs, donc chaque signalement compte.
+> **🍎 Sur Mac ?** Suivez le **[guide Mac](mac/README.md)** (page en anglais). Un souci ? Chaque signalement aide.
 
 **Il faut (Windows) :** Windows 10 ou 11 et l'[application Stremio pour PC](https://www.stremio.com/downloads) officielle : Stremio 5 (la version actuelle) ou Stremio 4.
 
@@ -166,7 +167,7 @@ Le salon se met en pause pendant son chargement et reprend ensemble. On l'attend
 <details>
 <summary><b>Sur Linux, Mac ou téléphone ?</b></summary>
 
-**Linux : oui, en bêta !** Voir la [page Linux](linux/README.md). **Mac : une version test est sortie**, pas encore stable : voir la [page Mac](mac/README.md). Amis sous Windows, Linux et Mac peuvent être dans le même salon. Téléphone : pas pour l'instant. Des amis sur Stremio 4 et Stremio 5 peuvent partager le même salon.
+**Linux et Mac : oui !** Voir la [page Linux](linux/README.md) et la [page Mac](mac/README.md). Amis sous Windows, Linux et Mac peuvent être dans le même salon. Android : **bêta**, pour rejoindre un salon depuis son téléphone, voir la [page Android](android/README.md). iPhone : impossible (iOS ne laisse pas une appli en piloter une autre). Des amis sur Stremio 4 et Stremio 5 peuvent partager le même salon.
 </details>
 
 ## Compiler soi-même

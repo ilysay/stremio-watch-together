@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- StremioWT pour Android : rejoint un salon (créé sur PC ou Mac) et synchronise l'appli Stremio du téléphone
+     par sa session média. Invité seulement. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.stremiowt.android"
+    android:versionCode="1"
+    android:versionName="0.1.0">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Les salons en réseau local passent en http (comme la version PC en mode réseau local). -->
+    <application
+        android:label="Stremio Watch Together"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Lien d'invitation (https://join.stremiowt.workers.dev/#CODE) : ouvre l'appli avec le code déjà rempli. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="join.stremiowt.workers.dev" />
+            </intent-filter>
+        </activity>
+        <service android:name=".SyncService" android:exported="false" />
+        <!-- Exigé par Android pour lire les sessions média des autres applis (accès aux notifications). -->
+        <service android:name=".Listener"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
