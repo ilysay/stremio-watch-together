@@ -226,6 +226,7 @@ namespace StremioWT
             {
                 Environment.SetEnvironmentVariable("QTWEBENGINE_REMOTE_DEBUGGING", $"127.0.0.1:{DebugPort}");
                 Environment.SetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", $"--remote-debugging-port={DebugPort}");
+                AllowDebugWhenElevated();
                 Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) });
             }
             else Process.Start(LinuxLaunch(exe));
@@ -242,6 +243,23 @@ namespace StremioWT
                 else Process.Start(LinuxLaunch(exe));
                 return await WaitForPage(exe);
             }
+        }
+
+        // Appli lancée en administrateur (compte « Administrateur » intégré de Windows, ou « Exécuter en tant
+        // qu'administrateur ») : depuis WebView2 150, Stremio 5 élevé ignore WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS
+        // et la stratégie HKCU, et n'ouvre aucun port de pilotage. Seule la stratégie HKLM, propre à stremio-shell-ng.exe,
+        // est encore lue. StremioWT élevé peut l'écrire ; sinon (utilisateur normal) la variable suffit.
+        static void AllowDebugWhenElevated()
+        {
+            try
+            {
+                using (var id = System.Security.Principal.WindowsIdentity.GetCurrent())
+                    if (!new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator)) return;
+                using (var key = Microsoft.Win32.Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"))
+                    key.SetValue("stremio-shell-ng.exe", $"--remote-debugging-port={DebugPort}");
+                Log("StremioWT élevé : port de pilotage de Stremio 5 autorisé par la stratégie WebView2 (HKLM)");
+            }
+            catch (Exception e) { Log("stratégie WebView2 HKLM : " + e.Message); }
         }
 
         // Un navigateur répond sur le port de pilotage : on lui demande un onglet Stremio Web (PUT exigé depuis Chrome 111).
