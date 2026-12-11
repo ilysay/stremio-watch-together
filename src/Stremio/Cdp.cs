@@ -14,7 +14,13 @@ namespace StremioWT
             // Pas de « ping » WebSocket (envoyé par défaut toutes les 30 s) : le moteur de Stremio 4 (Qt) ne le comprend
             // pas et coupait la liaison toutes les 30 s. La page perdait alors les messages envoyés pendant la reconnexion.
             ws.Options.KeepAliveInterval = TimeSpan.Zero;
-            await ws.ConnectAsync(new Uri(url), CancellationToken.None);
+            // Délai maximum : sans lui, une liaison qui ne s'ouvre jamais (StremioWT lancé en administrateur, par exemple)
+            // laissait l'appli bloquée sur « connexion… » sans rien écrire dans le journal.
+            using (var cts = new CancellationTokenSource(10000))
+            {
+                try { await ws.ConnectAsync(new Uri(url), cts.Token); }
+                catch (OperationCanceledException) { throw new TimeoutException("liaison avec la page de Stremio : pas de réponse en 10 s"); }
+            }
             _ = Task.Run(ReceiveLoop);
         }
 

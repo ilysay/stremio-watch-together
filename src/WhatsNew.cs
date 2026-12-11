@@ -6,9 +6,8 @@ namespace StremioWT
     {
         internal static (string Icon, string Title, string Body)[] Items => new[]
         {
-            ("🎰", L.T("Roulette à votre façon"), L.T("Choisis tes genres, ou faites votre liste : tout le salon cherche et ajoute des films, avec un aperçu de chacun.")),
-            ("🎬", L.T("Rien devant le film"), L.T("Pendant le film, le bandeau Watch Together se cache avec les commandes de Stremio et revient dès que tu bouges la souris.")),
-            ("🖱️", L.T("Le bouton où tu veux"), L.T("Le bouton Watch Together se déplace où tu veux : clique dessus et fais-le glisser, il garde sa place.")),
+            ("🔗", L.T("Fini le blocage sur « connexion… »"), L.T("Si la liaison avec Stremio n'aboutit pas, StremioWT réessaie tout seul au lieu de rester bloqué.")),
+            ("🛡️", L.T("Lancé en administrateur ? Ça marche"), L.T("StremioWT trouve de nouveau Stremio 5 quand il est lancé en administrateur.")),
         };
     }
 }

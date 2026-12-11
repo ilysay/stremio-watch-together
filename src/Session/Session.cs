@@ -50,9 +50,22 @@ namespace StremioWT
         public async Task Run()
         {
             Current = this;
-            await AttachStremio(await StremioApp.EnsureRunning(stremioExe));
+            // La page est déjà là (l'attente du démarrage de Stremio, même lent, se fait dans EnsureRunning) : la liaison
+            // prend quelques millisecondes. Si elle n'aboutit pas en 10 s, on réessaie, jusqu'à 3 fois.
+            for (int attempt = 1; ; attempt++)
+            {
+                var ws = await StremioApp.EnsureRunning(stremioExe);
+                Program.Log("page de Stremio trouvée, liaison…" + (attempt > 1 ? $" (essai {attempt})" : ""));
+                try { await AttachStremio(ws); break; }
+                catch (TimeoutException e) when (attempt < 3)
+                {
+                    Program.Log("liaison avec Stremio : " + e.Message + ", nouvel essai");
+                    await Task.Delay(2000);
+                }
+            }
             Console.WriteLine("Connecté à Stremio.");
             await ReadMyShell();
+            Program.Log("version de Stremio lue, connexion au salon…");
             // Stremio ouvert dans un navigateur plutôt que dans son appli : on dit pourquoi.
             if (StremioApp.IsBrowser(stremioExe))
                 ShowChat(new ChatMessage { From = "StremioWT", System = true, Text = StremioApp.WebReason() });

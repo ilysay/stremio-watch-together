@@ -197,6 +197,60 @@ namespace StremioWT
 
         static async Task<string> EnsureRunningLocked(string exe)
         {
+            try { return await EnsureRunningInner(exe); }
+            finally { CloseElevatedDebugPolicy(); }   // la stratégie n'existe que le temps du démarrage de Stremio
+        }
+
+        // StremioWT lancé en administrateur (compte « Administrateur » intégré de Windows, ou « Exécuter en tant
+        // qu'administrateur ») : Stremio 5 démarre lui aussi en administrateur, et depuis WebView2 150 un processus
+        // élevé ignore WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS (et la stratégie par utilisateur). Sans port de pilotage,
+        // StremioWT ne trouvait jamais Stremio. Seule la stratégie machine (HKLM), propre à stremio-shell-ng.exe, est lue.
+        // Elle n'est écrite que le temps du démarrage, puis retirée : sinon Stremio ouvrirait ce port à chaque lancement,
+        // même sans StremioWT, pour tout programme du PC. Diagnostic : issue n° 2 et pull request n° 3 (IGhostx02).
+        const string DebugPolicyKey = @"SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments", DebugPolicyName = "stremio-shell-ng.exe";
+        static string DebugPolicyValue => $"--remote-debugging-port={DebugPort}";
+
+        static bool Elevated()
+        {
+            try
+            {
+                using (var id = System.Security.Principal.WindowsIdentity.GetCurrent())
+                    return new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+            }
+            catch { return false; }
+        }
+
+        static void OpenElevatedDebugPolicy()
+        {
+            if (!IsWindows || !Elevated()) return;
+            try
+            {
+                using (var key = Microsoft.Win32.Registry.LocalMachine.CreateSubKey(DebugPolicyKey))
+                {
+                    // Une valeur différente posée par l'utilisateur ou son administrateur : on n'y touche pas.
+                    var current = key.GetValue(DebugPolicyName) as string;
+                    if (current != null && current != DebugPolicyValue) return;
+                    key.SetValue(DebugPolicyName, DebugPolicyValue);
+                }
+                Log("StremioWT en administrateur : port de pilotage de Stremio 5 ouvert le temps du démarrage (stratégie WebView2)");
+            }
+            catch (Exception e) { Log("stratégie WebView2 : " + e.Message); }
+        }
+
+        // Retire seulement notre propre valeur (aussi un reste laissé par un arrêt brutal de StremioWT).
+        static void CloseElevatedDebugPolicy()
+        {
+            if (!IsWindows || !Elevated()) return;
+            try
+            {
+                using (var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(DebugPolicyKey, writable: true))
+                    if (key != null && key.GetValue(DebugPolicyName) as string == DebugPolicyValue) key.DeleteValue(DebugPolicyName, false);
+            }
+            catch (Exception e) { Log("stratégie WebView2 (retrait) : " + e.Message); }
+        }
+
+        static async Task<string> EnsureRunningInner(string exe)
+        {
             var ws = await FindPageWsUrl();
             if (ws != null) return ws;
             // Sur Mac, fermer la fenêtre ne quitte pas le navigateur : notre navigateur tourne encore, sans page Stremio.
@@ -226,6 +280,7 @@ namespace StremioWT
             {
                 Environment.SetEnvironmentVariable("QTWEBENGINE_REMOTE_DEBUGGING", $"127.0.0.1:{DebugPort}");
                 Environment.SetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", $"--remote-debugging-port={DebugPort}");
+                OpenElevatedDebugPolicy();
                 Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) });
             }
             else Process.Start(LinuxLaunch(exe));
@@ -238,7 +293,7 @@ namespace StremioWT
                 foreach (var p in new[] { "stremio-shell-ng", "stremio", "stremio-runtime" }.SelectMany(Process.GetProcessesByName))
                     try { p.Kill(); p.WaitForExit(3000); } catch { }
                 await Task.Delay(1500);
-                if (IsWindows) Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) });
+                if (IsWindows) { OpenElevatedDebugPolicy(); Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) }); }
                 else Process.Start(LinuxLaunch(exe));
                 return await WaitForPage(exe);
             }
